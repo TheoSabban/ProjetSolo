@@ -16,3 +16,8 @@ body {
 a {
   color: var(--grey);
 }
+
+label {
+  display: block;
+  margin-bottom: 1rem;
+}

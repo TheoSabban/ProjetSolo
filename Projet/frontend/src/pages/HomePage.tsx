@@ -37,6 +37,10 @@ function HomePage() {
         />
       </div>
 
+      <p>
+        <Link to="/createCharacter">Créer un personnage</Link>
+      </p>
+
       <ul>
         {FiltreCharacters.map((character) => (
           <li key={character.id}>

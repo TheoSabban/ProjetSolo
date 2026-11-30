@@ -1,4 +1,4 @@
-import express from "express";
+import express, { json } from "express";
 import { config } from "dotenv";
 import cors from "cors";
 import { Pool } from "pg";
@@ -7,6 +7,7 @@ config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+app.use(json());
 
 const db = new Pool({
   host: process.env.PG_HOST,
@@ -36,6 +37,25 @@ app.get("/characters/:id", async (req, res) => {
 app.delete("/characters/:id", async (req, res) => {
   await db.query("DELETE FROM characters WHERE id=$1", [Number(req.params.id)]);
   res.json({ msg: "Personnage supprimé" });
+});
+
+app.post("/characters", async (req, res) => {
+  const { rows } = await db.query(
+    `INSERT INTO characters (name, weapon, strength, magic, speed, defense, resistance, charm, img_url) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+    [
+      req.body.name,
+      req.body.weapon,
+      req.body.strength,
+      req.body.magic,
+      req.body.speed,
+      req.body.defense,
+      req.body.resistance,
+      req.body.charm,
+      req.body.img_url,
+    ],
+  );
+
+  res.json(rows);
 });
 
 app.listen(PORT, () => {
