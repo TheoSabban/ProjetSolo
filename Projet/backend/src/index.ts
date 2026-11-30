@@ -21,9 +21,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/characters", async (req, res) => {
-  const { rows } = await db.query(
-    "SELECT id, name, weapon, strength, magic, speed, defense, resistance, charm, img_url FROM characters",
-  );
+  const { rows } = await db.query("SELECT id,name FROM characters");
   res.json(rows);
 });
 
@@ -37,6 +35,7 @@ app.get("/characters/:id", async (req, res) => {
 
 app.delete("/characters/:id", async (req, res) => {
   await db.query("DELETE FROM characters WHERE id=$1", [Number(req.params.id)]);
+  res.json({ msg: "Personnage supprimé" });
 });
 
 app.listen(PORT, () => {

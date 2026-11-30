@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
+import { toast } from "react-toastify";
 import type { Character } from "../types/Character";
 
 function CharacterPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [character, setCharacter] = useState<Character | null>(null);
 
   useEffect(() => {
@@ -17,11 +19,23 @@ function CharacterPage() {
     fetchData();
   }, []);
 
+  const hDeleteCharacter = async () => {
+    if (confirm("Êtes-vous sûr de vouloir supprimer ce personnage ?")) {
+      await fetch(`http://localhost:3000/characters/${id}`, {
+        method: "DELETE",
+      });
+      navigate("/");
+      toast("Personnage supprimé avec succès !");
+    }
+  };
+
   if (!character) return <p>Chargement du personnage n°{id}...</p>;
 
   return (
     <article>
-      <h2>{character.name}</h2>
+      <h2>
+        {character.name} <button onClick={hDeleteCharacter}>X</button>
+      </h2>
       <img src={character.img_url} alt={character.name} />
 
       <ul>

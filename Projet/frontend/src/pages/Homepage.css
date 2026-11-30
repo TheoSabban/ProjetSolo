@@ -1,0 +1,25 @@
+.search{
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--white);
+  border-radius: 1rem;
+}
+
+.search-bar input {
+  flex: 1;
+  background-color: var(--black);
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-size: 1rem;
+}
