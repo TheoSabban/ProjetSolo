@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
 import type { Character } from "../types/Character";
 
@@ -34,7 +34,8 @@ function CharacterPage() {
   return (
     <article>
       <h2>
-        {character.name} <button onClick={hDeleteCharacter}>X</button>
+        {character.name} <button onClick={hDeleteCharacter}>X</button>{" "}
+        <Link to={`/editCharacter/${id}`}>Modifier</Link>
       </h2>
       <img src={character.img_url} alt={character.name} />
 

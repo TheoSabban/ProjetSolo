@@ -1,16 +1,22 @@
 import type { SubmitEvent } from "react";
+import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 function CreateCharacterPage() {
-  const hSubmit = (evt: SubmitEvent<HTMLFormElement>) => {
+  const navigate = useNavigate();
+
+  const hSubmit = async (evt: SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
     const formData = new FormData(evt.target);
     const data = Object.fromEntries(formData);
 
-    fetch("http://localhost:3000/characters", {
+    await fetch("http://localhost:3000/characters", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
+    navigate("/");
+    toast("Personnage ajouté avec succès !");
   };
 
   return (
