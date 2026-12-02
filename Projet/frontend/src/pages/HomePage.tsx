@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import type { Character } from "../types/Character";
+import CharacterThumb from "../components/CharacterThumb";
 import "./HomePage.css";
 
 function HomePage() {
@@ -186,10 +187,12 @@ function HomePage() {
         <Link to="/createCharacter">Créer un personnage</Link>
       </p>
 
-      <ul>
+      <ul className="characters">
         {FiltreCharacters.map((character) => (
           <li key={character.id}>
-            <Link to={`/${character.id}`}>{character.name}</Link>
+            <Link to={`/${character.id}`}>
+              <CharacterThumb character={character} />
+            </Link>
           </li>
         ))}
       </ul>
