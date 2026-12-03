@@ -7,10 +7,10 @@
 
 .search-row {
   display: flex;
+  align-items: flex-start;
   gap: 1rem;
   max-width: 45rem;
   margin: 0 auto;
-  margin-bottom: 1rem;
 }
 
 .search-bar {
@@ -20,7 +20,7 @@
   max-width: 40rem;
   margin: 0 auto 1.5rem;
   padding: 0.5rem 1rem;
-  border: 0.2rem solid var(--white);
+  border: 0.1rem solid var(--white);
   border-radius: 1rem;
 }
 
@@ -41,7 +41,7 @@
 .filters {
   display: flex;
   justify-content: center;
-  gap: 4rem;
+  gap: 1rem 4rem;
   margin-bottom: 1.5rem;
 }
 
@@ -53,9 +53,23 @@
 
 .filter-options {
   display: flex;
+  justify-content: center;
   gap: 0.5rem 1.5rem;
 }
 
-.filter-options label {
-  margin-bottom: 0;
+.characters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 90rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.characters a {
+  color: var(--white);
+  text-decoration: none;
 }
