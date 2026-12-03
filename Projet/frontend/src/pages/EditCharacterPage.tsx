@@ -2,6 +2,7 @@ import { useEffect, useState, type SubmitEvent } from "react";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
 import type { Character } from "../types/Character";
+import "./EditCharacterPage.css";
 
 function EditCharacterPage() {
   const { id } = useParams();
@@ -36,7 +37,7 @@ function EditCharacterPage() {
   if (!character) return <p>Chargement du personnage n°{id}...</p>;
 
   return (
-    <article>
+    <article className="edit-page">
       <h1>
         Édition du personnage n°{id} : {character.name}
       </h1>

@@ -1,6 +1,7 @@
 import type { SubmitEvent } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import "./CreateCharacterPage.css";
 
 function CreateCharacterPage() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ function CreateCharacterPage() {
   };
 
   return (
-    <>
+    <div className="create-page">
       <h1>Créer un nouveau personnage</h1>
       <form onSubmit={hSubmit}>
         <label>
@@ -61,7 +62,7 @@ function CreateCharacterPage() {
         </label>
         <button type="submit">Enregistrer</button>
       </form>
-    </>
+    </div>
   );
 }
 

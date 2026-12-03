@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
 import type { Character } from "../types/Character";
+import "./CharacterPage.css";
 
 function CharacterPage() {
   const { id } = useParams();
@@ -32,7 +33,7 @@ function CharacterPage() {
   if (!character) return <p>Chargement du personnage n°{id}...</p>;
 
   return (
-    <article>
+    <article className="character-page">
       <h2>
         {character.name} <button onClick={hDeleteCharacter}>X</button>{" "}
         <Link to={`/editCharacter/${id}`}>Modifier</Link>

@@ -184,7 +184,9 @@ function HomePage() {
       </section>
 
       <p>
-        <Link to="/createCharacter">Créer un personnage</Link>
+        <Link className="create-link" to="/createCharacter">
+          Créer un personnage
+        </Link>
       </p>
 
       <ul className="characters">

@@ -12,3 +12,13 @@
   font-weight: bold;
   text-decoration: none;
 }
+
+@media (max-width: 678px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .header-title {
+    font-size: 1.4rem;
+  }
+}
