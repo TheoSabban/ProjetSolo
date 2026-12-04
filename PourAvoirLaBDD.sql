@@ -1,0 +1,46 @@
+CREATE TABLE characters (
+  id integer NOT NULL GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL UNIQUE,
+  weapon text NOT NULL,
+  strength integer NOT NULL,
+  magic integer NOT NULL,
+  speed integer NOT NULL,
+  defense integer NOT NULL,
+  resistance integer NOT NULL,
+  charm integer NOT NULL,
+  img_url text
+);
+
+INSERT INTO characters (name, weapon, strength, magic, speed, defense, resistance, charm, img_url) VALUES
+('Edelgard', 'Hache', 19, 8, 12, 18, 10, 19, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/edelgard_adrestian_emperor_slide01.png'),
+('Hubert', 'Magie', 7, 19, 13, 7, 18, 12, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/hubert_crimson_schemer_slide03.png'),
+('Bernadetta', 'Arc', 14, 7, 17, 9, 11, 13, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/bernadeta_sheltered_loner_slide03.png'),
+('Dimitri', 'Lance', 20, 6, 17, 17, 9, 19, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/dimitri_savior_king_slide01.png'),
+('Felix', 'Épée', 18, 14, 20, 12, 11, 12, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/felix_sword_savant_slide03.png'),
+('Claude', 'Arc', 18, 10, 18, 13, 12, 18, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/claude_king_of_unification_slide01.png'),
+('Ferdinand', 'Lance', 15, 7, 17, 15, 10, 17, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/ferdinant_noblest_of_nobles_slide04.png'),
+('Annette', 'Magie', 6, 19, 13, 10, 18, 15, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/annette_overachiever_slide03.png'),
+('Ingrid', 'Lance', 14, 8, 20, 13, 16, 17, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/ingrid_beacon_of_honor_slide03.png'),
+('Lysithea', 'Magie', 5, 20, 17, 6, 19, 13, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/lysithea_earnest_seeker_slide03.png'),
+('Dedue', 'Hache', 18, 7, 10, 17, 6, 11, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/dodue_dauntless_beast_slide01.png'),
+('Petra', 'Épée', 15, 10, 20, 12, 7, 13, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/petra_princess_of_brigid_slide03.png'),
+('Linhardt', 'Magie', 12, 17, 14, 12, 16, 11, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/linhardt_hevrings_heir_slide02.png'),
+('Mercedes', 'Magie', 11, 18, 15, 11, 16, 15, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/mercedes_kindly_devotee_slide03.png'),
+('Ashe', 'Arc', 14, 11, 17, 10, 13, 11, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/ashe_chivalric_amends_slide03.png'),
+('Sylvain', 'Lance', 16, 12, 17, 14, 10, 15, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/sylvain_ladies_knight_slide01.png'),
+('Lorenz', 'Magie', 15, 15, 15, 12, 14, 12, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/lorenz_red-rose_noble_slide03.png'),
+('Raphael', 'Hache', 18, 8, 9, 16, 6, 10, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/rafael_beast_of_leicester_slide03.png'),
+('Ignatz', 'Arc', 14, 12, 17, 10, 13, 10, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/ignats_worldly_artist_slide03.png'),
+('Marianne', 'Épée', 10, 18, 15, 8, 16, 15, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/marianne_cursed_blessing_slide03.png'),
+('Leonie', 'Arc', 15, 10, 19, 15, 7, 15, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/leonie_relentless_rays_slide03.png'),
+('Dorothea', 'Magie', 10, 16, 15, 8, 13, 15, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/dorothea_daring_ex-singer_slide03.png'),
+('Caspar', 'Hache', 16, 10, 15, 12, 9, 10, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/casper_hotheaded_inciter_slide03.png'),
+('Cyril', 'Arc', 15, 12, 18, 12, 11, 12, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/cyril_rheas_attendant_slide03.png'),
+('Hilda', 'Hache', 17, 11, 17, 13, 9, 17, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/hilda_helping_hand_slide01.png'),
+('Byleth', 'Épée', 16, 11, 16, 12, 11, 14, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/byleth_proven_professor_f_slide03.png'),
+('Rhea', 'Épée', 14, 18, 11, 14, 18, 18, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/rhea_loving_matriarch_slide03.png'),
+('Catherine', 'Épée', 18, 6, 18, 13, 8, 14, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/catherine_thunder_knight_slide03.png'),
+('Yuri', 'Épée', 13, 12, 18, 9, 11, 16, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/euris_underground_lord_slide03.png'),
+('Jeritza', 'Lance', 17, 6, 19, 10, 9, 6, 'https://guide.fire-emblem-heroes.com/wp-content/uploads/death_knight_the_reaper_slide04.png');
+
+SELECT id, name, weapon FROM characters ORDER BY id;
